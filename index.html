@@ -232,27 +232,28 @@ const SITE = {
     },
     {
       title: "ITCH Order Book Engine",
-      desc: "A C++20 order book and matching engine that re-creates full-depth order books from the NASDAQ TotalView-ITCH 5.0 feed. It contains a price-time priority matching system and a lock-free thread-to-thread queue. It can replay feeds at 5.0M messages/second using synthetic data, and my custom memory allocator reduced the matching engine's p99 latency by 55%. The system was fuzzed and validated against a reference order book.",
+      desc: "A C++20 order book and matching engine that re-creates full-depth order books from the NASDAQ TotalView-ITCH 5.0 feed. It contains a price-time priority matching system and a lock-free thread-to-thread queue. It replayed a full real NASDAQ trading day (368M messages) at 1.22M messages/second on my laptop, and my custom memory allocator reduced the matching engine's p99 latency by 52%. The system was fuzzed and validated against a reference order book.",
       tags: ["C++20", "Low latency", "Lock-free", "libFuzzer", "CMake", "Python"],
       lede: "My order book and matching engine was first validated and then optimized. All optimizations are benchmarked against a base version, and books are also validated against a reference.",
-      note: "So far this has been run using synthetic ITCH data on a shared 4-core cloud VM. Next I will run it on a real NASDAQ trading day.",
+      note: "Real-data numbers come from the NASDAQ ITCH file for January 30, 2019, replayed on my laptop (Core i5-10210U, Ubuntu under WSL2). Earlier synthetic results from a shared cloud VM are in the README.",
       links: [{ label: "Code", url: "https://github.com/mohammed-ayman-aud/lob-engine" }],
       gallery: [
-        { chart: "latency", caption: "Median and tail latencies for the matching engine over 5M operations. Allocation is predominantly an issue in the tail." },
+        { chart: "latency", caption: "Median and tail latencies for the matching engine over 5M operations on my laptop. Allocation is predominantly an issue in the tail." },
         { code: "<span class=\"c\"> ITCH file (mmap, zero-copy)</span>\n        │\n        ▼\n feed thread ─► <span class=\"k\">SpscQueue&lt;Frame&gt;</span> ─► book thread ─► decode ─► BookBuilder\n   (CPU 0)      (lock-free ring)     (CPU 1)                    │\n                                                    per instrument ▼\n                       Book ─ bids: price→Level map + sorted ladder\n                            └ asks: Level = FIFO of intrusive Orders", caption: "The feed thread sends frames to the book thread via a lock-free single-producer single-consumer ring buffer." }
       ],
       problem: "An exchange order book must process huge volumes of messages and at all times remain accurate. Although claims of speed are common, they are difficult to trust. Consequently, I designed this order book to be valid first and then optimized, with every optimization benchmarked against a base version.",
       does: [
         "Decodes the NASDAQ TotalView-ITCH 5.0 binary feed without copying it. It maintains a full-depth book for each stock and allows O(1) execution, cancellation and deletion.",
         "Orders (limit, market and IOC) are matched in price-time priority: best price first, then oldest.",
-        "A lock-free single-producer single-consumer ring buffer links the feed and book threads. It has around 3x the throughput of a mutex-protected queue.",
+        "A lock-free single-producer single-consumer ring buffer links the feed and book threads. It has around 12x the throughput of a mutex-protected queue on my laptop.",
         "After replaying a feed, the book is validated against a highly simplified Python reference book, level for level at full depth.",
         "It was fuzzed using libFuzzer alongside AddressSanitizer and UBSan. After each of 904,481 fuzzed inputs the entire book was re-validated. There were 0 crashes, and the fuzz inputs reached 96.6% line coverage of the parser and book code."
       ],
       how: "An object pool and my own implementation of an open-addressing hash map ensure that memory allocation does not occur on the hot path after the initial warm-up. CPU cycle counters are used to time each operation, and these are collated into a log-linear histogram. Rather than simply producing an average, this enables p50, p99 and p99.9 values to be obtained. The unit tests run 44 checks across each component, including the time-priority rules within each price level and two-thread operation of the ring buffer.",
       learned: [
-        "Compared to new/delete and std::unordered_map, my memory allocator and hash map reduced the median latency by only 14%, but they reduced p99 and p99.9 by 55% and 63% respectively.",
-        "Interestingly, two threads were slower than one (3.35 vs 5.0M messages/second). As almost no cost is incurred in reading a memory-mapped file, the overhead of passing frames on outweighs the benefit. This should become worthwhile, however, once the feed thread has real network activity to undertake.",
+        "Compared to new/delete and std::unordered_map, my memory allocator and hash map reduced the matching engine's median latency by 38%, but they reduced p99 and p99.9 by 52% and 79% respectively. On the real NASDAQ day they cut per-message p99 by 60%.",
+        "Interestingly, two threads were slower than one (1.16 vs 1.22M messages/second on the real day). As almost no cost is incurred in reading a memory-mapped file, the overhead of passing frames on outweighs the benefit. This should become worthwhile, however, once the feed thread has real network activity to undertake.",
+        "Real data found a bug that synthetic data missed. On the 12 GB NASDAQ file the two-thread run gave different book counts from the single-thread run. The queue stored each message's file offset as a 32-bit integer, which wraps past 4 GiB. My synthetic files were all smaller than that. After widening it to 64 bits, both runs match exactly.",
         "A non-starter. Hashing the exchange's order IDs by their own value slowed replay by about 23x. Some orders remain on the book all day, so newer order IDs collided with them."
       ]
     },
@@ -432,8 +433,8 @@ const SITE = {
   const CHARTS = {
     latency: () => barChart({
       series: [{ name: 'Pool + flat hash map', color: 'var(--accent)' }, { name: 'Baseline (new + unordered_map)', color: 'var(--muted)' }],
-      groups: [{ label: 'p50', values: [103, 120] }, { label: 'p99', values: [419, 927] }, { label: 'p99.9', values: [639, 1743] }],
-      max: 1800, ticks: [0, 600, 1200, 1800], unit: 'ns'
+      groups: [{ label: 'p50', values: [189, 303] }, { label: 'p99', values: [639, 1327] }, { label: 'p99.9', values: [959, 4479] }],
+      max: 4500, ticks: [0, 1500, 3000, 4500], unit: 'ns'
     }),
     kite: () => barChart({
       series: [{ name: 'Kite', color: 'var(--accent)' }, { name: 'gcc -O0', color: 'var(--muted)' }, { name: 'gcc -O2', color: 'var(--accent-soft)' }],
