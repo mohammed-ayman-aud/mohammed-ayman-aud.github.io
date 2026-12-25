@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammed Ayman</title>
+<meta name="description" content="Mohammed Ayman: CS and Philosophy student. Projects in game AI, low-latency C++, compilers and grid emissions data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  // Apply a saved theme before paint so the page never flashes
+  try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #f3f1ea;
+    --surface: #fbfaf6;
+    --ink: #14201c;
+    --body: #3a4440;
+    --muted: #6b746f;
+    --line: #dad7cc;
+    --accent: #1f4a3f;
+    --accent-ink: #f3f1ea;
+    --hot: #d9602f;
+    --hot-soft: #f6d9c9;
+    --soft: #9fc4b6;
+    --code-bg: #eeece3;
+    --scrim: rgba(20, 32, 28, .5);
+    --band: #1f4a3f;
+    --band-ink: #f3f1ea;
+    --band-muted: #a9c6bb;
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Inter", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+    --maxw: 1160px;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1412; --surface: #151d1a; --ink: #edf1ec; --body: #c3cbc6; --muted: #8a948f;
+      --line: #27322e; --accent: #8fd1b8; --accent-ink: #0e1412; --hot: #f08a5d; --hot-soft: #4a2a1d; --soft: #2f5a4c;
+      --code-bg: #1a2320; --scrim: rgba(0,0,0,.62); --band: #18322b; --band-ink: #edf1ec; --band-muted: #8fb3a5;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1412; --surface: #151d1a; --ink: #edf1ec; --body: #c3cbc6; --muted: #8a948f;
+    --line: #27322e; --accent: #8fd1b8; --accent-ink: #0e1412; --hot: #f08a5d; --hot-soft: #4a2a1d; --soft: #2f5a4c;
+    --code-bg: #1a2320; --scrim: rgba(0,0,0,.62); --band: #18322b; --band-ink: #edf1ec; --band-muted: #8fb3a5;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+  body { background: var(--bg); color: var(--body); font: 17px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3, h4 { color: var(--ink); font-weight: 600; text-wrap: balance; }
+  a { color: inherit; }
+  img { max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 40px; }
+  .label { font: 500 .74rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .ph { outline: 1.5px dashed #f0a020; outline-offset: 3px; border-radius: 4px; }
+
+  /* Buttons and links */
+  .btn { display: inline-flex; align-items: center; gap: 10px; font: 500 .95rem/1 var(--sans); text-decoration: none; padding: 14px 20px; border-radius: 999px; border: 1.5px solid var(--ink); color: var(--ink); background: transparent; cursor: pointer; transition: background .2s, color .2s, transform .2s; }
+  .btn:hover { background: var(--ink); color: var(--bg); }
+  .btn.primary { background: var(--hot); border-color: var(--hot); color: #fff; }
+  .btn.primary:hover { transform: translateY(-2px); background: var(--hot); color: #fff; box-shadow: 0 8px 24px -10px var(--hot); }
+  .btn .dot { width: 9px; height: 9px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 0 rgba(255,255,255,.8); animation: ping 2s infinite; }
+  @keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.7); } 70%, 100% { box-shadow: 0 0 0 9px rgba(255,255,255,0); } }
+  .tlink { color: var(--ink); text-decoration: none; background-image: linear-gradient(var(--hot), var(--hot)); background-size: 100% 1.5px; background-position: 0 100%; background-repeat: no-repeat; padding-bottom: 2px; transition: background-size .25s, color .2s; }
+  .tlink:hover { color: var(--hot); }
+
+  /* Top bar */
+  .bar { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid transparent; transition: border-color .2s; }
+  .bar.scrolled { border-color: var(--line); }
+  .bar .wrap { display: flex; align-items: center; gap: 24px; height: 68px; }
+  .mono { font: 600 1.05rem/1 var(--serif); font-style: italic; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .mono b { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 600 .8rem/1 var(--mono); font-style: normal; letter-spacing: .02em; }
+  .bar nav { margin-left: auto; display: flex; gap: 28px; font-size: .92rem; }
+  .bar nav a { text-decoration: none; color: var(--muted); transition: color .2s; }
+  .bar nav a:hover, .bar nav a.on { color: var(--ink); }
+  .icon-btn { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: border-color .2s; }
+  .icon-btn:hover { border-color: var(--ink); }
+  .icon-btn svg { width: 17px; height: 17px; }
+  .theme-sun { display: none; }
+  :root[data-theme="dark"] .theme-sun { display: block; } :root[data-theme="dark"] .theme-moon { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .theme-sun { display: block; } :root:not([data-theme="light"]) .theme-moon { display: none; } }
+
+  /* Hero */
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.55fr 1fr; gap: 56px; align-items: end; }
+  .hero > * { min-width: 0; }
+  .status { display: inline-flex; align-items: center; gap: 10px; }
+  .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--hot); }
+  .hero h1 { font: 400 clamp(3.2rem, 8vw, 6.6rem)/.95 var(--serif); letter-spacing: -0.035em; margin-top: 22px; font-variation-settings: "opsz" 144; }
+  .hero h1 em { font-style: italic; color: var(--accent); display: block; }
+  .hero .intro { margin-top: 28px; font-size: 1.13rem; line-height: 1.7; max-width: 58ch; color: var(--body); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 28px; font-size: .95rem; align-items: center; }
+  .meta .loc { color: var(--muted); display: inline-flex; gap: 7px; align-items: center; }
+  .portrait { position: relative; }
+  .portrait .frame { aspect-ratio: 4 / 5; border-radius: 20px; overflow: hidden; background: var(--soft); transform: rotate(1.5deg); transition: transform .4s; box-shadow: 0 30px 60px -30px rgba(20,32,28,.45); }
+  .portrait:hover .frame { transform: rotate(0); }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .portrait .initials { display: grid; place-items: center; height: 100%; font: 600 4rem var(--serif); color: var(--accent); }
+  .portrait .tag { position: absolute; left: -18px; bottom: 28px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; font-size: .82rem; line-height: 1.35; color: var(--ink); box-shadow: 0 10px 30px -14px rgba(0,0,0,.35); transform: rotate(-2deg); }
+  .portrait .tag span { display: block; font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+
+  /* Proof strip */
+  .proof { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .proof button { all: unset; box-sizing: border-box; cursor: pointer; padding: 26px 22px 24px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; transition: background .2s; min-width: 0; }
+  .proof button:last-child { border-right: 0; }
+  .proof button:hover { background: var(--surface); }
+  .proof button:focus-visible { outline: 2px solid var(--hot); outline-offset: -2px; }
+  .proof .big { font: 400 clamp(2rem, 3.6vw, 2.9rem)/1 var(--serif); color: var(--ink); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .proof .big small { font-size: .5em; color: var(--hot); margin-left: 2px; }
+  .proof .what { font-size: .9rem; line-height: 1.45; color: var(--body); }
+  .proof .from { margin-top: auto; padding-top: 6px; font: 500 .72rem var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+  .proof button:hover .from { color: var(--hot); }
+
+  /* Sections */
+  section { padding: 104px 0 0; }
+  .sec-head { display: grid; grid-template-columns: 200px 1fr; gap: 40px; align-items: baseline; margin-bottom: 44px; }
+  .sec-head h2 { font: 400 clamp(2.2rem, 4.4vw, 3.4rem)/1.05 var(--serif); letter-spacing: -0.025em; }
+  .sec-head h2 em { font-style: italic; color: var(--accent); }
+
+  /* Projects */
+  .work { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .card { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px 30px 28px; display: flex; flex-direction: column; gap: 14px; cursor: pointer; transition: transform .25s, border-color .25s, box-shadow .25s; min-width: 0; }
+  .card:hover { transform: translateY(-4px); border-color: var(--ink); box-shadow: 0 22px 40px -28px rgba(20,32,28,.5); }
+  .card .top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .card .stat { font: 500 .72rem var(--mono); letter-spacing: .04em; color: var(--hot); background: var(--hot-soft); padding: 5px 10px; border-radius: 999px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card h3 { font: 500 1.75rem/1.15 var(--serif); letter-spacing: -0.015em; }
+  .card p { font-size: .98rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px 14px; font: .78rem var(--mono); color: var(--muted); }
+  .card .more { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; font-size: .92rem; }
+  .card .read { font: inherit; background: none; border: 0; color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; font-weight: 500; padding: 0; }
+  .card .read .arr { transition: transform .2s; color: var(--hot); }
+  .card:hover .read .arr { transform: translateX(4px); }
+  .card.feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.15fr; gap: 36px; padding: 34px; background: var(--band); border-color: var(--band); color: var(--band-muted); }
+  .card.feature > * { min-width: 0; }
+  .card.feature .copy { display: flex; flex-direction: column; gap: 14px; }
+  .card.feature h3 { color: var(--band-ink); font-size: clamp(2rem, 3.4vw, 2.6rem); }
+  .card.feature p { color: var(--band-ink); opacity: .86; }
+  .card.feature .label, .card.feature .tags { color: var(--band-muted); }
+  .card.feature .read { color: var(--band-ink); }
+  .card.feature .tlink { color: var(--band-ink); }
+  .card.feature .tlink:hover { color: #ffcf9e; }
+  .card.feature .stat { background: rgba(255,255,255,.1); color: #ffcf9e; }
+  .card.feature .shot { border-radius: 12px; overflow: hidden; align-self: center; background: #f0efe9; box-shadow: 0 24px 50px -24px rgba(0,0,0,.6); transform: rotate(-1deg); transition: transform .35s; }
+  .card.feature:hover .shot { transform: rotate(0) scale(1.01); }
+  .card.feature .shot img { display: block; width: 100%; height: auto; aspect-ratio: 1100 / 595; }
+  .card.feature:hover { border-color: var(--band); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 200px 1fr; gap: 40px; }
+  .about .text { max-width: 70ch; }
+  .about .text p + p { margin-top: 18px; }
+  .about .text p:first-child { font: 400 clamp(1.4rem, 2.4vw, 1.8rem)/1.4 var(--serif); color: var(--ink); letter-spacing: -0.01em; margin-bottom: 30px; }
+
+  /* Skills */
+  .skills { border-top: 1px solid var(--ink); }
+  .skills .row { display: grid; grid-template-columns: 200px 1fr; gap: 40px; padding: 18px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .skills .row h4 { font: 500 .78rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+  .skills .items { display: flex; flex-wrap: wrap; gap: 4px 0; color: var(--ink); }
+  .skills .items span:not(:last-child)::after { content: "/"; color: var(--line); margin: 0 12px; }
+
+  /* Contact band */
+  .contact { margin-top: 120px; background: var(--band); color: var(--band-muted); padding: 96px 0 36px; }
+  .contact .talk { display: inline-flex; align-items: center; gap: .25em; font: 400 clamp(3.4rem, 10vw, 8rem)/1 var(--serif); letter-spacing: -0.04em; color: var(--band-ink); text-decoration: none; }
+  .contact .talk em { font-style: italic; }
+  .contact .talk .arr { color: #ffb37e; display: inline-block; transition: transform .3s; }
+  .contact .talk:hover .arr { transform: translateX(16px) rotate(-8deg); }
+  .contact .links { display: flex; flex-wrap: wrap; gap: 14px 34px; margin-top: 40px; font-size: 1.05rem; }
+  .contact .links a { color: var(--band-ink); text-decoration: none; border-bottom: 1px solid rgba(255,255,255,.3); padding-bottom: 2px; transition: border-color .2s; }
+  .contact .links a:hover { border-color: #ffb37e; }
+  .contact .copy-btn { font: inherit; font-size: .85rem; background: rgba(255,255,255,.08); color: var(--band-ink); border: 1px solid rgba(255,255,255,.2); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+  footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 88px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.14); font: .78rem var(--mono); letter-spacing: .03em; }
+
+  /* Project sheet */
+  dialog.sheet { margin: auto; width: min(800px, calc(100vw - 24px)); max-height: min(90vh, 1100px); border: 1px solid var(--line); border-radius: 20px; background: var(--surface); color: var(--body); padding: 0; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.5); }
+  dialog.sheet::backdrop { background: var(--scrim); backdrop-filter: blur(4px); }
+  dialog.sheet[open] { display: flex; flex-direction: column; animation: rise .3s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(16px) scale(.99); } to { opacity: 1; transform: none; } }
+  .sheet-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font-size: 1.3rem; line-height: 1; cursor: pointer; z-index: 2; }
+  .sheet-close:hover { border-color: var(--hot); color: var(--hot); }
+  .sheet-body { overflow-y: auto; padding: 46px 48px 48px; overscroll-behavior: contain; }
+  .sheet-body > * { min-width: 0; }
+  .sheet h2 { font: 400 clamp(2.1rem, 4.6vw, 3rem)/1.05 var(--serif); letter-spacing: -0.025em; padding-right: 40px; }
+  .sheet .lede { font-size: 1.15rem; line-height: 1.6; margin-top: 14px; color: var(--ink); }
+  .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 28px -48px 0; padding: 4px 48px 12px; scroll-padding-left: 48px; }
+  .gallery figure { flex: 0 0 auto; width: min(540px, 82%); scroll-snap-align: start; }
+  .gallery .frame { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+  .gallery .frame img { display: block; width: 100%; height: auto; }
+  .gallery figcaption { font-size: .85rem; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+  .gallery .frame.code { background: var(--code-bg); padding: 16px 18px; overflow-x: auto; }
+  .gallery pre { font: .74rem/1.55 var(--mono); color: var(--ink); white-space: pre; }
+  .gallery pre .c { color: var(--muted); }
+  .gallery pre .k { color: var(--hot); }
+  .gallery .frame.chart { background: var(--surface); padding: 16px 16px 10px; }
+  .gallery .frame.chart svg { display: block; width: 100%; height: auto; }
+  .legend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .8rem; color: var(--muted); margin-bottom: 10px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 11px; height: 11px; border-radius: 2px; display: inline-block; }
+  .note { font-size: .95rem; color: var(--muted); margin-top: 14px; }
+  .sheet .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+  .sheet h4 { font: 500 .76rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 36px 0 12px; }
+  .sheet p, .sheet li { max-width: 66ch; }
+  .sheet ul.dots { list-style: none; display: grid; gap: 12px; }
+  .sheet ul.dots li { position: relative; padding-left: 22px; }
+  .sheet ul.dots li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 7px; height: 7px; border-radius: 50%; background: var(--hot); }
+  .sheet .tags { font-size: .85rem; }
+
+  /* Reveal */
+  .js .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn .dot, dialog.sheet[open] { animation: none !important; }
+    html { scroll-behavior: auto; }
+    .card, .card:hover, .portrait .frame, .card.feature .shot { transform: none !important; }
+  }
+
+  @media (max-width: 960px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { max-width: 320px; }
+    .proof { grid-template-columns: repeat(2, 1fr); }
+    .proof button:nth-child(2) { border-right: 0; }
+    .proof button:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    .card.feature { grid-template-columns: 1fr; }
+    .sec-head, .about, .skills .row { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (max-width: 720px) {
+    .work { grid-template-columns: 1fr; }
+    .bar nav { display: none; }
+    .bar .wrap { justify-content: space-between; }
+  }
+  @media (max-width: 560px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    .hero { padding-top: 44px; }
+    .portrait .tag { left: 10px; }
+    .proof button { padding: 20px 14px; }
+    .card, .card.feature { padding: 22px 20px; }
+    section { padding-top: 80px; }
+    .contact { padding-top: 72px; }
+    .sheet-body { padding: 56px 20px 36px; }
+    .gallery { margin: 24px -20px 0; padding: 4px 20px 12px; scroll-padding-left: 20px; }
+    .gallery figure { width: 86%; }
+  }
+</style>
+</head>
+<body>
+
+<script>
+const SITE = {
+  firstName: "Mohammed",
+  lastName: "Ayman",
+  intro: { text: "I am currently a Computer Science and Philosophy student at community college, transferring out in 2027. I enjoy creating systems and validating them, for example an AI for a game, an order book and a compiler (compared to gcc), along with an investigation into the emissions of new data centers." },
+  location: { text: "Aurora, Illinois" },
+  github: "https://github.com/mohammed-ayman-aud",
+  linkedin: { url: "https://www.linkedin.com/in/mohammed-ayman-4958a5381" },
+  email: { text: "mohammed.aym1317@icloud.com" },
+  photo: "me.jpg",          // e.g. "me.jpg" placed next to this file. Empty shows your initials.
+  about: { paras: [
+    "While I became interested in computer science through coding, philosophy encouraged me to consider why technology exists and who it affects. Computer science allows me to then create technology to investigate these questions.",
+    "I am currently studying both CS and Philosophy at College of DuPage. My classes and focus mostly center around core CS, data and ethical issues in technology.",
+    "Recently I have looked at various lower-level areas of technology, for example machine learning from scratch, C++20 low-latency systems and compilers. I enjoy systems that can be validated by a solver, reference or benchmark, and I endeavor to explain both successes and failures equally well.",
+    "Some of what I've built actually relates to my local area. With AI data centers beginning to appear in Illinois, I was intrigued to investigate the impact this had on both the electrical grid and air quality. I therefore began to collect data in these areas.",
+    "I am very interested to be involved in developing useful, transparent technology, and I am eager to see where this may lead!"
+  ]},
+  projects: [
+    {
+      title: "AlphaZero Connect Four",
+      desc: "A self-training AI for Connect Four. As with AlphaZero, it learns via self-play, on 4 CPU cores for 2.5 hours. I validated it against a perfect solver, and as first player it won a full game with 21 of 21 perfect moves. This AI can be played against in the browser.",
+      tags: ["PyTorch", "Reinforcement learning", "Tree search", "Python", "C", "JavaScript"],
+      lede: "Self-training game AI. Unlike many game AI demonstrations, which are qualitatively assessed, I quantitatively validated mine against a perfect solver.",
+      links: [{ label: "Play it in your browser", url: "https://mohammed-ayman-aud.github.io/alphazero-connect4/" }, { label: "Code", url: "https://github.com/mohammed-ayman-aud/alphazero-connect4" }],
+      gallery: [
+        { img: "img/az-demo.png", alt: "The browser demo: a Connect Four board mid-game beside a panel showing the AI's win chance and where its search looked", caption: "The browser-based version. This shows the network's assessment of who is winning, its initial response and which columns it investigated during searching." },
+        { img: "img/az-learning-curve.png", alt: "Learning curve: raw-policy accuracy against the solver rising with self-play games", caption: "As self-play increased, so too did validation accuracy. It had not clearly leveled off by the end of the 2.5 hours." },
+        { img: "img/az-scaling.png", alt: "Test-time scaling: perfect-move accuracy against number of search simulations", caption: "For every 4x increase in the number of simulations, perfect-move accuracy increases by approximately 3 points." }
+      ],
+      problem: "While many game AI demonstrations are qualitatively assessed and assumed to be good on that basis, Connect Four is a solved game, so the correct move is known for every position. This allowed me to quantitatively validate my AI against the correct answer and in this way identify both the effective and ineffective areas of self-play learning.",
+      does: [
+        "Self-trains with no human games, opening book or manually defined rules. There were 14,208 games of self-play and 48M network evaluations performed on 4 CPU cores.",
+        "As first player it won a complete game against a perfect solver. A single incorrect move would have thrown away the guaranteed win. All 21 of its moves were perfect.",
+        "Across 2,000 positions assessed by the solver, my AI chose a move that kept the win or draw 94.8% of the time. This is better than conventional tree search performing 10x more simulations (93.0%).",
+        "68.8% of the time my AI selected the precisely correct move without performing any search. By contrast, random legal moves are only correct 28.3% of the time.",
+        "It operates in any browser. I implemented both the network and the search in JavaScript, and the results agree with PyTorch to within 2e-6."
+      ],
+      how: "A 6-block residual network (approx. 0.45M parameters) with policy and value heads is used to inform a PUCT tree search. The search is carried out for 128 games simultaneously, so a single network call evaluates a position from every game at once. This keeps the CPU-only model fully occupied. At each round, games are added to a 150k-position replay buffer (along with mirrored entries) and the network is then trained for 150 AdamW steps. My perfect solver is implemented in C using negamax, alpha-beta pruning and a transposition table. It was validated against brute-force search with 0 discrepancies, and it is solely used for validation.",
+      learned: [
+        "Where my AI still falls short. Conventional tree search is more adept at identifying the quickest win late in the game (94.8% vs 87.5%). As my network has never been rewarded for quick wins, my next aim is to devise a value target that encourages such behavior.",
+        "As the test positions are generated from random play, they are very unlike the self-play data my AI was trained on. Therefore I believe that the full game against the perfect solver provides a more accurate assessment of my AI's strength."
+      ]
+    },
+    {
+      title: "Illinois Data Center Air Tracker",
+      desc: "A public map of 10 AI data centers in Illinois that shows how many people live near them and how far each one is from the closest EPA air monitor. Of the 9 that are approved, being built or running, none has a nitrogen dioxide monitor within 5 miles, and about 275,000 people live within 3 miles of at least one.",
+      tags: ["Python", "scikit-learn", "pandas", "Public data", "Data visualization", "Air quality"],
+      lede: "AI data centers are being approved across Illinois, so I wanted to know if anyone is measuring the air around them.",
+      links: [{ label: "See the live map", url: "https://mohammed-ayman-aud.github.io/illinois-data-center-air/" }, { label: "Code", url: "https://github.com/mohammed-ayman-aud/illinois-data-center-air" }],
+      gallery: [
+        { chart: "monitors", caption: "Miles from a data center to its closest active EPA monitor, across the 9 sites. PM2.5 is fine particles. NO2 is nitrogen dioxide, which comes from burning fuel like diesel." },
+        { chart: "reader", caption: "How the two ways of reading documents scored on 11 documents that neither one had seen before. The hand-written rules did better than the machine learning model." }
+      ],
+      problem: "Large AI data centers are being approved in Illinois with very little public information about the air pollution they produce, especially from diesel backup generators. Without local data, residents and city officials can't check what developers say. I wanted to see if anyone is measuring the air near these sites and how many people live close by.",
+      does: [
+        "Lists 10 data centers with their status, power and approval date when those are public, and links each fact to its source.",
+        "Finds the closest active EPA monitor to each site for fine particles (PM2.5) and nitrogen dioxide (NO2), and draws both on a live map.",
+        "Counts the people living within 1 and 3 miles of each site using 2020 Census blocks, the smallest areas the Census counts.",
+        "Reads public documents and pulls out facts like megawatts, acres and number of generators. It never changes the data on its own. New facts go on a list for a person to check.",
+        "Runs 43 tests every time the code changes. One of them redoes the whole analysis and checks that the results still match."
+      ],
+      how: "Distances are straight-line miles from each site to every active monitor in Illinois, keeping the closest one. The Census file for Illinois is a 306 MB zip, so the code downloads only the table it needs, about 51 MB. The document reader works two ways, with hand-written rules and with a logistic regression model trained on labeled examples. Both were locked before the test documents were labeled, and each one was scored once.",
+      learned: [
+        "The closest fine particle monitor is a median of 8.4 miles away, and only 2 of the 9 sites have one within 5 miles. For NO2 the median is 21.7 miles, and the whole state has only 8 active NO2 monitoring sites.",
+        "Not having a monitor nearby doesn't mean the air is bad. It means no one is measuring it there.",
+        "The hand-written rules beat the machine learning model, with an F1 score of 0.69 against 0.62. With only about 100 labeled examples, the model didn't have enough to learn from.",
+        "The test was small, with 11 documents and 44 facts, so those scores could move a lot with more data. The most common mistake was picking up a number about a different project in the same article."
+      ]
+    },
+    {
+      title: "ITCH Order Book Engine",
+      desc: "A C++20 order book and matching engine that re-creates full-depth order books from the NASDAQ TotalView-ITCH 5.0 feed. It contains a price-time priority matching system and a lock-free thread-to-thread queue. It replayed a full real NASDAQ trading day (368M messages) at 1.22M messages/second on my laptop, and my custom memory allocator reduced the matching engine's p99 latency by 52%. The system was fuzzed and validated against a reference order book.",
+      tags: ["C++20", "Low latency", "Lock-free", "libFuzzer", "CMake", "Python"],
+      lede: "My order book and matching engine was first validated and then optimized. All optimizations are benchmarked against a base version, and books are also validated against a reference.",
+      note: "Real-data numbers come from the NASDAQ ITCH file for January 30, 2019, replayed on my laptop (Core i5-10210U, Ubuntu under WSL2). Earlier synthetic results from a shared cloud VM are in the README.",
+      links: [{ label: "Code", url: "https://github.com/mohammed-ayman-aud/lob-engine" }],
+      gallery: [
+        { chart: "latency", caption: "Median and tail latencies for the matching engine over 5M operations on my laptop. Allocation is predominantly an issue in the tail." },
+        { code: "<span class=\"c\"> ITCH file (mmap, zero-copy)</span>\n        │\n        ▼\n feed thread ─► <span class=\"k\">SpscQueue&lt;Frame&gt;</span> ─► book thread ─► decode ─► BookBuilder\n   (CPU 0)      (lock-free ring)     (CPU 1)                    │\n                                                    per instrument ▼\n                       Book ─ bids: price→Level map + sorted ladder\n                            └ asks: Level = FIFO of intrusive Orders", caption: "The feed thread sends frames to the book thread via a lock-free single-producer single-consumer ring buffer." }
+      ],
+      problem: "An exchange order book must process huge volumes of messages and at all times remain accurate. Although claims of speed are common, they are difficult to trust. Consequently, I designed this order book to be valid first and then optimized, with every optimization benchmarked against a base version.",
+      does: [
+        "Decodes the NASDAQ TotalView-ITCH 5.0 binary feed without copying it. It maintains a full-depth book for each stock and allows O(1) execution, cancellation and deletion.",
+        "Orders (limit, market and IOC) are matched in price-time priority: best price first, then oldest.",
+        "A lock-free single-producer single-consumer ring buffer links the feed and book threads. It has around 12x the throughput of a mutex-protected queue on my laptop.",
+        "After replaying a feed, the book is validated against a highly simplified Python reference book, level for level at full depth.",
+        "It was fuzzed using libFuzzer alongside AddressSanitizer and UBSan. After each of 904,481 fuzzed inputs the entire book was re-validated. There were 0 crashes, and the fuzz inputs reached 96.6% line coverage of the parser and book code."
+      ],
+      how: "An object pool and my own implementation of an open-addressing hash map ensure that memory allocation does not occur on the hot path after the initial warm-up. CPU cycle counters are used to time each operation, and these are collated into a log-linear histogram. Rather than simply producing an average, this enables p50, p99 and p99.9 values to be obtained. The unit tests run 44 checks across each component, including the time-priority rules within each price level and two-thread operation of the ring buffer.",
+      learned: [
+        "Compared to new/delete and std::unordered_map, my memory allocator and hash map reduced the matching engine's median latency by 38%, but they reduced p99 and p99.9 by 52% and 79% respectively. On the real NASDAQ day they cut per-message p99 by 60%.",
+        "Interestingly, two threads were slower than one (1.16 vs 1.22M messages/second on the real day). As almost no cost is incurred in reading a memory-mapped file, the overhead of passing frames on outweighs the benefit. This should become worthwhile, however, once the feed thread has real network activity to undertake.",
+        "Real data found a bug that synthetic data missed. On the 12 GB NASDAQ file the two-thread run gave different book counts from the single-thread run. The queue stored each message's file offset as a 32-bit integer, which wraps past 4 GiB. My synthetic files were all smaller than that. After widening it to 64 bits, both runs match exactly.",
+        "A non-starter. Hashing the exchange's order IDs by their own value slowed replay by about 23x. Some orders remain on the book all day, so newer order IDs collided with them."
+      ]
+    },
+    {
+      title: "Kite Compiler",
+      desc: "A compiler that I created from scratch for a small typed language. It produces x86-64 assembly directly, with no LLVM or parser generator, in around 1,500 lines of Rust. Optimized Kite code is roughly equivalent in speed to gcc -O0, and 4.5 to 19x faster than CPython.",
+      tags: ["Rust", "Compilers", "x86-64 assembly", "Type checking"],
+      lede: "Compilation of a language to machine code, which was then benchmarked against both gcc and Python.",
+      links: [{ label: "Code", url: "https://github.com/mohammed-ayman-aud/kite" }],
+      gallery: [
+        { code: "<span class=\"c\">// examples/nqueens.kite</span>\n<span class=\"k\">fn</span> solve(q: [int], row: int, n: int) -> int {\n    <span class=\"k\">if</span> row == n { <span class=\"k\">return</span> 1; }\n    <span class=\"k\">var</span> count = 0;\n    <span class=\"k\">for</span> col <span class=\"k\">in</span> 0..n {\n        <span class=\"k\">if</span> ok(q, row, col) {\n            q[row] = col;\n            count += solve(q, row + 1, n);\n        }\n    }\n    <span class=\"k\">return</span> count;\n}", caption: "N-Queens written in Kite. Mandelbrot and the Game of Life are also included as sample programs." },
+        { code: "kite_fn_fib:\n\tpushq %rbp\n\tmovq  %rsp, %rbp\n\tsubq  $16, %rsp\n\tmovq  %rdi, -8(%rbp)\n\tmovq  -8(%rbp), %rax\n\tcmpq  $2, %rax       <span class=\"c\"># n < 2, fused into a branch</span>\n\tjge   .L2\n\tmovq  -8(%rbp), %rax\n\tjmp   .L1\n.L2:\n\tmovq  -8(%rbp), %rax\n\tsubq  $1, %rax\n\tmovq  %rax, %rdi     <span class=\"c\"># was push/pop before the peephole pass</span>\n\tcall  kite_fn_fib", caption: "What fib compiles to. Comparisons are merged into conditional branches, and a peephole pass replaces push/pop pairs with a single mov." },
+        { chart: "kite", caption: "Fastest of 3 runs, in seconds (smaller is better). These figures were obtained on a shared cloud VM and are therefore approximate." }
+      ],
+      problem: "Typically, small compilers either just provide an interpreter or outsource the complex compilation work to LLVM. I aimed to manually create every stage from source code to machine code. In addition to ensuring my compiler worked, I wished to benchmark it against existing compilers.",
+      does: [
+        "Compiles a statically typed language with integers, booleans, arrays, functions, recursion, loops and short-circuit logic into a native Linux program.",
+        "It identifies precisely which source line and column produced a compile error. It also halts the program and reports the source line if an out-of-bounds array index or division by zero occurs.",
+        "Optimizations are undertaken prior to code generation. These include constant folding, simplification of mathematical expressions and removal of dead and unreachable code (fib is 1.5x faster and N-Queens 1.3x).",
+        "Sample Kite programs include Mandelbrot, the Game of Life and N-Queens."
+      ],
+      how: "A manually coded lexer and recursive-descent parser feed into a type checker, which also ensures that all code paths return a value. Code generation adheres to the System V calling convention and keeps the stack aligned at every call. Comparisons are compiled directly into branches, and loops are restructured so that only one branch is executed per iteration. Finally, a peephole pass removes redundant instructions. All test programs are compiled at both optimized and unoptimized levels and their outputs compared, so an optimizer error shows up as a difference between the two builds.",
+      learned: [
+        "Most of the difference between my compiler and gcc -O2 relates to register allocation, as all variables are currently stored on the stack. My next task is to implement register allocation using a linear intermediate representation, liveness analysis and linear-scan allocation."
+      ]
+    },
+    {
+      title: "Data Center Grid Emissions",
+      desc: "What is the true CO2 impact of a new 1 GW data center near Chicago? Analyzing six years (2019 to 2024) of real hourly EPA and EIA data, I discovered that the conventional approach of using the average grid emission rate underestimated it by around 19% in 2024 (11% to 23% depending on the year).",
+      tags: ["Python", "pandas", "statsmodels", "Public data", "Energy"],
+      lede: "Assessing the additional CO2 impact on the grid serving Chicago from extra electricity demand, such as a new AI data center.",
+      links: [{ label: "Code", url: "https://github.com/mohammed-ayman-aud/grid-emissions" }],
+      gallery: [
+        { img: "img/grid-mef-vs-aef.png", alt: "Marginal versus average emissions rate in PJM by year, 2019 to 2024", caption: "Every year from 2019 to 2024, additional load was consistently more polluting than average load." },
+        { img: "img/grid-heatmap.png", alt: "Heatmap of marginal emissions rate by season and time of day", caption: "In most seasons, nights are the most polluting period for adding extra load. A likely reason is that coal plants are more often the ones ramping up at night." }
+      ],
+      problem: "Generally, the carbon footprint of a data center is approximated by applying the average grid emission rate. However, the power stations which scale up to accommodate additional load are at the grid margin and are more polluting than average. As Illinois is set to receive AI data centers, I wanted to quantify this difference using real data.",
+      does: [
+        "Merges 40.2M unit-hours of smokestack data from 284 power plants (EPA) with 52,609 hours of PJM grid demand data (EIA).",
+        "For each year, season and 6-hour block of the day, it estimates the marginal emission rate with 95% confidence intervals.",
+        "Across all years analyzed, adding an extra MWh of load to the PJM grid resulted in 10% to 33% more CO2 than the average MWh.",
+        "A flat 1 GW data center in the Chicago-area utility zone would have added approximately 3.55 Mt of CO2 in 2024 at the margin. Average-rate estimation puts this figure at 2.86 Mt."
+      ],
+      how: "A Python pipeline extracts only the relevant parts of the publicly available PUDL data release, around 340 MB from a 4.9 GB file. Hourly changes in fossil CO2 are regressed against hourly changes in demand using Newey-West standard errors. As the regression works on changes, slower factors such as power station outages and fuel costs are excluded. Validation involved fitting the model on 2019 to 2023 data and using it to predict 2024 (R² = 0.66). Shuffling the demand data gave an estimate of 0.00, and tests successfully recovered a known result from synthetic data.",
+      learned: [
+        "The documented method for aligning the two datasets in time was inaccurate by an hour. No shift gave the best correlation (0.83, compared to 0.71 with the documented one-hour shift). Had the documented shift been used, every estimate would have been affected. The pipeline now derives the alignment from the data, and a test confirms this.",
+        "Publicly available data can be poor. The utility's demand data reported a peak load of 142,142 MW for a zone which peaks at around 22 GW. I therefore removed 40 similarly erroneous hours, and all corrections were documented."
+      ]
+    }
+  ],
+  skills: { groups: [
+    { name: "Languages", items: ["Python", "C++ (currently advancing)", "Rust", "C (currently learning)", "JavaScript (beginner)", "HTML / CSS", "SQL (basics)"] },
+    { name: "Machine learning", items: ["PyTorch", "NumPy", "scikit-learn", "Reinforcement learning (basics)", "Tree search (MCTS)"] },
+    { name: "AI / ML methods", items: ["Self-play training", "Neural network design", "Model evaluation", "In-browser inference (JavaScript)"] },
+    { name: "Systems", items: ["Lock-free concurrency", "Memory allocators", "x86-64 assembly", "Compilers", "Latency benchmarking"] },
+    { name: "Testing", items: ["Fuzzing (libFuzzer)", "Sanitizers", "Differential testing", "pytest"] },
+    { name: "Data", items: ["pandas", "Regression", "Public datasets", "Data cleaning", "Data visualization"] },
+    { name: "Tools", items: ["Git", "GitHub", "CMake", "Cargo", "VS Code"] },
+    { name: "LLMs", wide: true, items: ["LLM APIs", "MCP servers"] },
+    { name: "Philosophy", wide: true, items: ["Ethics of technology", "Logic", "Critical writing"] },
+    { name: "Other", wide: true, items: ["Research", "Communication", "Leadership Positions",] }
+  ]}
+};
+</script>
+
+<script>
+/* Headline numbers for the proof strip and project cards.
+   Each figure is taken from that project's own write-up in SITE above. */
+const HIGHLIGHTS = {
+  "AlphaZero Connect Four": { big: "21/21", unit: "", what: "perfect moves in a full game against a perfect solver, learned from zero human games", badge: "21/21 perfect moves", play: true },
+  "ITCH Order Book Engine": { big: "368M", unit: "", what: "real NASDAQ messages replayed from a full trading day at 1.22M/sec, with matching p99 latency cut 52%", badge: "p99 latency −52%" },
+  "Kite Compiler":          { big: "4.5–19", unit: "×", what: "faster than CPython, from a compiler written from scratch with no LLVM", badge: "≈ gcc -O0 speed" },
+  "Data Center Grid Emissions": { big: "19", unit: "%", what: "of a new 1 GW data center's 2024 CO2 missed by standard average-rate accounting", badge: "40.2M hours of EPA data" },
+  "Illinois Data Center Air Tracker": { badge: "275,000 people within 3 mi" }
+};
+</script>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mono" href="#top"><b id="initials"></b><span id="brand"></span></a>
+    <nav aria-label="Sections">
+      <a href="#work">Projects</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark theme">
+      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <span class="label status"><i></i>CS + Philosophy · College of DuPage</span>
+        <h1 id="name"></h1>
+        <p class="intro" id="intro"></p>
+        <div class="cta">
+          <a class="btn primary" id="playBtn" target="_blank" rel="noopener"><span class="dot"></span>Play my Connect Four AI</a>
+          <a class="btn" href="#work">See the work ↓</a>
+        </div>
+        <div class="meta">
+          <span class="loc"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg><span id="loc"></span></span>
+          <a class="tlink" id="gh" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="tlink" id="li" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <div class="frame" id="photo"></div>
+      </div>
+    </div>
+
+    <div class="proof reveal" id="proof" aria-label="Highlights"></div>
+  </div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">01 — Projects</span><h2>Projects</h2></div>
+      <div class="work" id="projectList"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">02 — About</span><h2>About</h2></div>
+      <div class="about">
+        <div></div>
+        <div class="text reveal" id="aboutText"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="label">03 — Skills</span><h2>Skills</h2></div>
+      <div class="skills reveal" id="skillsBox"></div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <span class="label" style="color:var(--band-muted)">04 — Contact</span><br><br>
+      <a class="talk" id="talk"><span>Let’s <em>talk</em></span> <span class="arr">→</span></a>
+      <div class="links">
+        <span><a id="femail"></a> <button class="copy-btn" id="copyBtn" type="button">Copy</button></span>
+        <a id="fgh" target="_blank" rel="noopener">GitHub ↗</a>
+        <a id="fli" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </div>
+      <footer>
+        <span>© <span id="year"></span> <span id="fname"></span>. All rights reserved.</span>
+        <span id="floc"></span>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <button class="sheet-close" id="sheetClose" aria-label="Close">×</button>
+  <div class="sheet-body" id="sheetBody"></div>
+</dialog>
+
+<script>
+(() => {
+  document.documentElement.classList.add('js');
+  const S = SITE, H = HIGHLIGHTS, $ = id => document.getElementById(id);
+  const mark = (el, on) => { if (on) el.classList.add('ph'); return el; };
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const full = `${S.firstName} ${S.lastName}`;
+  const gameUrl = (S.projects.find(p => H[p.title] && H[p.title].play && p.links) || {}).links?.[0]?.url;
+
+  // Theme toggle (remembered per browser when storage is available)
+  $('themeBtn').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark';
+    try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+  const bar = $('bar');
+  addEventListener('scroll', () => bar.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  // Header and hero
+  document.title = full;
+  $('brand').textContent = full;
+  $('initials').textContent = S.firstName[0] + S.lastName[0];
+  $('name').innerHTML = '';
+  $('name').append(document.createTextNode(S.firstName + ' '), el('em', null, S.lastName));
+  mark($('intro'), S.intro.ph).textContent = S.intro.text;
+  mark($('loc'), S.location.ph).textContent = S.location.text;
+  [$('gh'), $('fgh')].forEach(a => a.href = S.github);
+  [$('li'), $('fli')].forEach(a => mark(a, S.linkedin.ph).href = S.linkedin.url);
+  if (gameUrl) $('playBtn').href = gameUrl; else $('playBtn').remove();
+
+  if (S.photo) { const img = el('img'); img.src = S.photo; img.alt = `Photo of ${full}`; img.width = 560; img.height = 700; $('photo').append(img); }
+  else { $('photo').append(el('div', 'initials', S.firstName[0] + S.lastName[0])); }
+
+  // About
+  S.about.paras.forEach(p => $('aboutText').append(mark(el('p', null, p), S.about.ph)));
+
+  // Charts drawn from the repos' own numbers
+  const NS = 'http://www.w3.org/2000/svg';
+  const svgEl = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  function barChart({ groups, series, max, ticks, unit }) {
+    const W = 400, left = 78, right = 30, top = 6, rowH = 24 * series.length + 16, Ht = top + groups.length * rowH + 26;
+    const x = v => left + (v / max) * (W - left - right);
+    const s = svgEl('svg', { viewBox: `0 0 ${W} ${Ht}`, role: 'img' });
+    ticks.forEach(t => {
+      s.append(svgEl('line', { x1: x(t), x2: x(t), y1: top - 4, y2: Ht - 22, stroke: 'var(--line)', 'stroke-width': 1 }));
+      s.append(svgEl('text', { x: x(t), y: Ht - 6, 'font-size': 13, fill: 'var(--muted)', 'text-anchor': 'middle', 'font-family': 'Inter, system-ui' }, t.toLocaleString() + (t === ticks[ticks.length - 1] ? ' ' + unit : '')));
+    });
+    groups.forEach((g, gi) => {
+      const y0 = top + gi * rowH;
+      s.append(svgEl('text', { x: left - 10, y: y0 + rowH / 2 - 2, 'font-size': 14, fill: 'var(--ink)', 'text-anchor': 'end', 'font-family': 'JetBrains Mono, monospace' }, g.label));
+      g.values.forEach((v, si) => {
+        const y = y0 + si * 24;
+        const w = Math.max(2, x(Math.min(v, max)) - left);
+        s.append(svgEl('rect', { x: left, y, width: w, height: 19, rx: 3, fill: series[si].color }));
+        const lbl = v > max ? `${v.toLocaleString()} ${unit} →` : v.toLocaleString();
+        const inside = w > 80;
+        s.append(svgEl('text', { x: inside ? left + w - 6 : left + w + 6, y: y + 14, 'font-size': 13, fill: inside ? series[si].text || '#fff' : 'var(--ink)', 'text-anchor': inside ? 'end' : 'start', 'font-family': 'Inter, system-ui', style: 'font-variant-numeric: tabular-nums' }, lbl));
+      });
+    });
+    const wrap = el('div');
+    const lg = el('div', 'legend');
+    series.forEach(se => { const it = el('span'); const sw = el('i'); sw.style.background = se.color; it.append(sw, document.createTextNode(se.name)); lg.append(it); });
+    wrap.append(lg, s);
+    return wrap;
+  }
+  const CHARTS = {
+    latency: () => barChart({
+      series: [{ name: 'Pool + flat hash map', color: 'var(--hot)' }, { name: 'Baseline (new + unordered_map)', color: 'var(--muted)' }],
+      groups: [{ label: 'p50', values: [189, 303] }, { label: 'p99', values: [639, 1327] }, { label: 'p99.9', values: [959, 4479] }],
+      max: 4500, ticks: [0, 1500, 3000, 4500], unit: 'ns'
+    }),
+    kite: () => barChart({
+      series: [{ name: 'Kite', color: 'var(--hot)' }, { name: 'gcc -O0', color: 'var(--muted)' }, { name: 'gcc -O2', color: 'var(--soft)', text: 'var(--ink)' }],
+      groups: [{ label: 'fib(38)', values: [0.261, 0.265, 0.054] }, { label: '12-queens', values: [0.161, 0.181, 0.086] }],
+      max: 0.3, ticks: [0, 0.1, 0.2, 0.3], unit: 's'
+    }),
+    monitors: () => barChart({
+      series: [{ name: 'NO2 monitor', color: 'var(--hot)' }, { name: 'PM2.5 monitor', color: 'var(--muted)' }],
+      groups: [{ label: 'closest', values: [5.9, 4.8] }, { label: 'median', values: [21.7, 8.4] }, { label: 'farthest', values: [45.5, 23.5] }],
+      max: 50, ticks: [0, 25, 50], unit: 'mi'
+    }),
+    reader: () => barChart({
+      series: [{ name: 'F1 score', color: 'var(--hot)' }, { name: 'Precision', color: 'var(--muted)' }, { name: 'Recall', color: 'var(--soft)', text: 'var(--ink)' }],
+      groups: [{ label: 'rules', values: [0.69, 0.63, 0.75] }, { label: 'model', values: [0.62, 0.6, 0.64] }],
+      max: 1, ticks: [0, 0.5, 1], unit: ''
+    })
+  };
+
+  // Project detail sheet
+  const sheet = $('sheet'), body = $('sheetBody');
+  function openProject(p, opener) {
+    body.replaceChildren();
+    const h = el('h2', null, p.title); h.id = 'sheetTitle'; body.append(h);
+    body.append(el('p', 'lede', p.lede || p.desc));
+    if (p.gallery && p.gallery.length) {
+      const g = el('div', 'gallery');
+      p.gallery.forEach(item => {
+        const fig = el('figure');
+        let frame;
+        if (item.img) { frame = el('div', 'frame'); const im = el('img'); im.src = item.img; im.alt = item.alt || ''; im.loading = 'lazy'; frame.append(im); }
+        else if (item.code) { frame = el('div', 'frame code'); const pre = el('pre'); pre.innerHTML = item.code; frame.append(pre); }
+        else if (item.chart) { frame = el('div', 'frame chart'); const ch = CHARTS[item.chart](); ch.querySelector('svg').setAttribute('aria-label', item.caption || ''); frame.append(ch); }
+        fig.append(frame);
+        if (item.caption) fig.append(el('figcaption', null, item.caption));
+        g.append(fig);
+      });
+      body.append(g);
+    }
+    if (p.note) body.append(el('p', 'note', p.note));
+    if (p.links && p.links.length) {
+      const l = el('div', 'links');
+      p.links.forEach((k, i) => { const a = el('a', 'btn' + (i === 0 && H[p.title]?.play ? ' primary' : '')); a.href = k.url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = k.label + ' ↗'; l.append(a); });
+      body.append(l);
+    }
+    const sec = (title, node) => { body.append(el('h4', null, title)); body.append(node); };
+    const list = arr => { const ul = el('ul', 'dots'); arr.forEach(t => ul.append(el('li', null, t))); return ul; };
+    if (p.problem) sec('The problem', el('p', null, p.problem));
+    if (p.does) sec('What it does', list(p.does));
+    if (p.how) sec('How it works', el('p', null, p.how));
+    if (p.learned) sec('What I found', list(p.learned));
+    const tags = el('div', 'tags'); p.tags.forEach(t => tags.append(el('span', null, t)));
+    sec('Tech stack', tags);
+    sheet._opener = opener;
+    sheet.showModal();
+    body.scrollTop = 0;
+  }
+  $('sheetClose').addEventListener('click', () => sheet.close());
+  sheet.addEventListener('click', e => { if (e.target === sheet) sheet.close(); });
+  sheet.addEventListener('close', () => { if (sheet._opener) sheet._opener.focus(); });
+
+  // Proof strip
+  S.projects.forEach(p => {
+    const hl = H[p.title]; if (!hl || !hl.big) return;
+    const b = el('button'); b.type = 'button';
+    const big = el('span', 'big', hl.big); if (hl.unit) big.append(el('small', null, hl.unit));
+    const from = el('span', 'from'); from.append(el('span', null, p.title), el('span', null, '→'));
+    b.append(big, el('span', 'what', hl.what), from);
+    b.setAttribute('aria-haspopup', 'dialog');
+    b.addEventListener('click', () => openProject(p, b));
+    $('proof').append(b);
+  });
+
+  // Projects
+  S.projects.forEach((p, i) => {
+    const hl = H[p.title];
+    const feature = hl && hl.play;
+    const card = el('article', 'card reveal' + (feature ? ' feature' : ''));
+    const copy = feature ? el('div', 'copy') : card;
+    const top = el('div', 'top');
+    top.append(el('span', 'label', String(i + 1).padStart(2, '0') + (feature ? ' — Featured' : '')));
+    if (hl && hl.badge) top.append(el('span', 'stat', hl.badge));
+    copy.append(top);
+    copy.append(mark(el('h3', null, p.title), p.ph));
+    copy.append(mark(el('p', null, p.desc), p.ph || p.descPh));
+    const tags = mark(el('div', 'tags'), p.ph || p.tagsPh);
+    p.tags.forEach(t => tags.append(el('span', null, t)));
+    copy.append(tags);
+    const more = el('div', 'more');
+    const read = el('button', 'read'); read.type = 'button'; read.setAttribute('aria-haspopup', 'dialog');
+    const hasDetail = p.problem || p.gallery;
+    read.innerHTML = (hasDetail ? 'Read the write-up' : 'Details') + ' <span class="arr">→</span>';
+    more.append(read);
+    if (p.links) p.links.forEach((k, j) => {
+      const a = el('a', feature && j === 0 ? 'btn primary' : 'tlink'); a.href = k.url; a.target = '_blank'; a.rel = 'noopener';
+      if (feature && j === 0) { a.append(el('span', 'dot')); a.append(document.createTextNode(k.label + ' ↗')); } else a.textContent = k.label + ' ↗';
+      a.addEventListener('click', e => e.stopPropagation());
+      more.append(a);
+    });
+    copy.append(more);
+    if (feature) {
+      card.append(copy);
+      const shot = p.gallery && p.gallery.find(g => g.img);
+      if (shot) { const f = el('div', 'shot'); const im = el('img'); im.src = shot.img; im.alt = shot.alt || ''; im.width = 1100; im.height = 595; f.append(im); card.append(f); }
+    }
+    card.addEventListener('click', () => openProject(p, read));
+    $('projectList').append(card);
+  });
+
+  // Skills
+  mark($('skillsBox'), S.skills.ph);
+  S.skills.groups.forEach(g => {
+    const row = el('div', 'row');
+    row.append(el('h4', null, g.name));
+    const items = el('div', 'items');
+    g.items.forEach(t => items.append(el('span', null, t)));
+    row.append(items);
+    $('skillsBox').append(row);
+  });
+
+  // Contact
+  $('talk').href = `mailto:${S.email.text}`;
+  $('year').textContent = new Date().getFullYear();
+  $('fname').textContent = full;
+  mark($('floc'), S.location.ph).textContent = S.location.text;
+  const fe = mark($('femail'), S.email.ph); fe.textContent = S.email.text; fe.href = `mailto:${S.email.text}`;
+  $('copyBtn').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(S.email.text); $('copyBtn').textContent = 'Copied'; }
+    catch (e) { $('copyBtn').textContent = 'Select and copy'; }
+    setTimeout(() => $('copyBtn').textContent = 'Copy', 1800);
+  });
+
+  // Nav highlight
+  const navLinks = [...document.querySelectorAll('.bar nav a')];
+  if ('IntersectionObserver' in window) {
+    const so = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    ['work', 'about', 'skills', 'contact'].forEach(id => so.observe($(id)));
+  }
+
+  // Reveal on scroll
+  const items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.1 });
+    items.forEach(i => io.observe(i));
+    setTimeout(() => items.forEach(i => i.classList.add('in')), 2500);
+  } else items.forEach(i => i.classList.add('in'));
+})();
+</script>
+</body>
+</html>
